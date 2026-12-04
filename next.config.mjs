@@ -32,6 +32,13 @@ const config = withNextra({
         destination: "/",
         permanent: false,
       },
+      // Spark, Forge and Echo are closed and their pages are gone. Send the
+      // published URLs to the overview, which says what is still on offer.
+      ...["spark-program", "forge-program", "echo-program"].map((page) => ({
+        source: `/ink-builder-program/${page}`,
+        destination: "/ink-builder-program/overview",
+        permanent: false,
+      })),
     ];
   },
   // Keep plain .ts out of pageExtensions so Next's route-export validation
