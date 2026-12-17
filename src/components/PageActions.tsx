@@ -127,7 +127,9 @@ export const PageActions = () => {
     const blob = new Blob([getMarkdown()], {
       type: "text/plain;charset=utf-8",
     });
-    window.open(URL.createObjectURL(blob), "_blank", "noopener");
+    const url = URL.createObjectURL(blob);
+    window.open(url, "_blank", "noopener");
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   const openIn = (base: string) => {
