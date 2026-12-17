@@ -54,7 +54,8 @@ function inline(node: Node, origin: string): string {
       return "\n";
     case "IMG": {
       const img = node as HTMLImageElement;
-      return `![${img.alt}](${new URL(img.getAttribute("src") ?? "", origin).href})`;
+      const src = img.getAttribute("src") ?? "";
+      return `![${img.alt}](${resolveUrl(src, origin)})`;
     }
     case "INPUT": {
       const input = node as HTMLInputElement;
@@ -64,10 +65,18 @@ function inline(node: Node, origin: string): string {
       const href = node.getAttribute("href");
       const text = children().trim();
       if (!href || href.startsWith("#")) return text;
-      return `[${text}](${new URL(href, origin).href})`;
+      return `[${text}](${resolveUrl(href, origin)})`;
     }
     default:
       return children();
+  }
+}
+
+function resolveUrl(raw: string, origin: string): string {
+  try {
+    return new URL(raw, origin).href;
+  } catch {
+    return raw;
   }
 }
 
