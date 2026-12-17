@@ -4,7 +4,7 @@ import { useRouter } from 'next/router'
 export default function StatusPage() {
   useEffect(() => {
     // Open in new tab and redirect current page back to previous page
-    window.open('https://status.inkonchain.com/', '_blank')
+    window.open('https://status.inkonchain.com/', '_blank', 'noopener,noreferrer')
     window.history.back()
   }, [])
 
