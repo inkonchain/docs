@@ -321,8 +321,8 @@ export const BuilderProgram = () => {
           <Typewriter text="Ink Builder Program" />
         </div>
         <div className="mt-2 text-sm font-medium !text-secondary">
-          Funding, guidance and recognition for teams building on Ink, including
-          milestone-based grants of up to 200,000 USDC.
+          Support for teams building on Ink: ecosystem listings, co-marketing
+          and office hours with the Ink team.
         </div>
         <div className="mt-6 flex flex-wrap gap-3">
           <SmartLink
