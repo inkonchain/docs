@@ -85,6 +85,20 @@ BoltRPC provides dedicated HTTPS and WebSocket RPC endpoints for Ink, operated b
 <br />
 <br />
 
+## Compare provider plans
+
+[Chain.Love](https://ink.chain.love/toolbox/apis) is a community-maintained directory for comparing provider plans and network listings for Ink. The lookup returns directory metadata. Follow your chosen provider's instructions to provision an endpoint or set up an RPC connection.
+
+For example, you can search the public directory for Alchemy without an API key:
+
+```bash
+curl --fail --silent --show-error \
+  'https://ink.chain.love/api/infrastructure-providers/rows?category=apis&search=Alchemy&page=1&pageSize=10'
+```
+
+The response contains provider and plan metadata in `result.rows`, including network labels. Use the provider documentation linked in `actionButtons` to confirm current Ink support, plan limits, pricing, and connection requirements before integrating.
+
+
 ## Public Endpoints
 
 To connect to Ink Sepolia or Ink Mainnet, you can select from multiple RPC providers, each offering reliable infrastructure with unique features and capabilities.
